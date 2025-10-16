@@ -1,0 +1,192 @@
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+ 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #334464;
+  color: var(--text-dark, #333);
+}
+
+
+:root {
+  --primary: #0078d4;
+  --primary-hover: #005fa3;
+  --light-bg: #eef6ff;
+  --text-dark: #333;
+}
+
+/* headings */
+h1, h2, h3, p { margin: 0; } 
+h1 { margin-bottom: 0.25rem; }
+h3 { background-color: white; }
+
+/* buttons */
+button {
+  cursor: pointer;
+  padding: 6px 12px;
+  margin: 4px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary);
+  color: white;
+  font-weight: bold;
+}
+button:hover { 
+  background-color: var(--primary-hover); 
+}
+
+.landing-page {
+  width: 100vw;            /* use viewport width */
+  height: 100vh;           /* use viewport height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  margin: 0;               /* remove extra spacing */
+  padding: 0;
+}
+.label1{
+  color:white;
+  font-weight: bold;
+}
+
+
+.landing-page .landing-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;            /* ensures perfect centering */
+  padding: 40px;
+  z-index: 1;
+  text-align: center;      /* helps text center on narrow screens */
+}
+
+
+
+.landing-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/landingimage/conference-img.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px) brightness(0.7);
+  z-index: 0;
+}
+.landing-page.app-container {
+  max-width: none;
+  padding: 0;
+}
+/* left column (title + button) */
+.landing-page .landing-content {
+  flex: 1;
+  max-width: 520px;
+  color: #fff;
+  text-align: left;
+}
+.landing-page .landing-content h1 { 
+  font-size: 2.5rem; line-height: 1.1; color: #fff; margin-bottom: 12px; 
+}
+.landing-page .landing-content p { 
+  color: #f1f1f1; margin-bottom: 18px; 
+}
+
+
+.landing-page .btn-start {
+  font-size: 1.05rem;
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+
+
+.landing-page .landing-description {
+  flex: 1;
+  max-width: 520px;
+  text-align: justify;
+  padding: 22px;
+  border-radius: 10px;
+  border: 2px solid var(--primary);
+  outline: 3px solid rgba(0,120,212,0.3);
+  outline-offset: 4px;
+  background-color: rgba(255,255,255,0.12);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
+.app-container {
+  width: 100vw;           /* make it span full screen width */
+  min-height: 100vh;      /* fill full viewport height */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #334464;
+  color: var(--text-dark, #333);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.header-nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: black;
+  color: white;
+  padding: 10px 20px;
+  box-sizing: border-box;
+}
+.logo { font-size: 1.5em; font-weight: bold; cursor: pointer; }
+.menu { background-color: transparent; }
+.active-menu { border-bottom: 3px solid var(--primary); font-weight: bold; color: var(--primary); }
+
+.section-title { font-size: 1.4em; margin-bottom: 20px; color: var(--primary); }
+
+.room-section, .addon-section, .meal-section { text-align: center; margin-top: 40px; }
+.room-grid, .addon-grid, .meal-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:20px; }
+
+.room-card, .addon-card, .meal-card {
+  display:flex; flex-direction:column; align-items:center; width:180px; background:#fff; padding:10px; border-radius:8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.card-image { width:100%; height:100px; object-fit:cover; border-radius:6px; margin-bottom:8px; }
+.card-info { text-align:center; font-size:0.9em; margin-bottom:8px; }
+
+.quantity-controls { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:6px; }
+.quantity-controls button { padding:4px 8px; font-size:1em; }
+.quantity-controls span { min-width:20px; text-align:center; }
+
+/* subtotal boxes */
+.room-subtotal-box, .addon-subtotal-box, .meal-subtotal-box {
+  margin-top:8px; padding:6px 10px; background-color:var(--light-bg); border:1px solid var(--primary); border-radius:4px;
+  text-align:center; font-size:0.85em; max-width:160px; margin-left:auto; margin-right:auto; box-shadow:0 1px 2px rgba(0,0,0,0.05);
+}
+.room-subtotal-box h4, .addon-subtotal-box h4, .meal-subtotal-box h4 { margin:0; font-size:0.9em; color:var(--primary); }
+.room-subtotal-box p, .addon-subtotal-box p, .meal-subtotal-box p { margin:4px 0 0; font-weight:bold; color:var(--text-dark); font-size:0.9em; }
+
+/* modal and summary table */
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; z-index:999; }
+.modal-content { background:#fff; padding:30px; border-radius:10px; max-width:600px; width:90%; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+
+.summary-table { width:100%; border-collapse:collapse; margin-top:20px; font-size:0.95em; }
+.summary-table th, .summary-table td { border:1px solid #ccc; padding:6px 10px; text-align:left; }
+.summary-table th { background:#f4f4f4; font-weight:bold; }
+
+/* footer */
+.footer { text-align:center; padding:15px; background:#f1f1f1; margin-top:30px; border-top:1px solid #ccc; font-size:0.9em; color:#666; }
+
+/* responsive: stack landing columns on small screens */
+@media (max-width: 900px) {
+  .landing-page .landing-container { flex-direction: column; padding: 24px; gap: 20px; }
+  .landing-page .landing-content, .landing-page .landing-description { max-width: 100%; }
+  .card-image { height: 80px; }
+  .room-card, .addon-card, .meal-card { width: 160px; }
+}
